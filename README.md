@@ -1,17 +1,53 @@
-<<<<<<< HEAD
-# React + Vite
+# Neochrismo — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of **Oluwaniyi Adeloye (Neochrismo)**, a frontend developer specialized in React.
 
-Currently, two official plugins are available:
+🔗 Live site: **https://neochrismo.netlify.app/**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- Responsive single-page layout with smooth-scrolling navigation
+- Projects section with live-site screenshots (edit the list in `src/component/ProjectsSection.jsx`)
+- Light / dark mode toggle
+- Contact form with validation (Formik + Yup), submitted to **Netlify Forms** with a spam honeypot
+- Scroll-in animations (Framer Motion)
+- SEO: meta and Open Graph tags, structured data, `sitemap.xml` and `robots.txt`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- [React 18](https://react.dev/) + [Vite](https://vite.dev/)
+- [Chakra UI v3](https://chakra-ui.com/)
+- [Formik](https://formik.org/) and [Yup](https://github.com/jquense/yup)
+- [Framer Motion](https://www.framer.com/motion/)
+- Font Awesome and React Icons
+- Hosted on [Netlify](https://www.netlify.com/)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting started
+
+```bash
+npm install
+npm run dev       # start the dev server
+npm run build     # production build in dist/
+npm run preview   # preview the production build
+npm run lint      # run ESLint
+```
+
+> The contact form only works on Netlify (it posts to Netlify Forms). Locally, submitting it shows the error message.
+
+## Project structure
+
+```
+public/            images, favicon, sitemap.xml, robots.txt
+src/
+  App.jsx          page layout
+  component/       page sections (Hero, Landing, Contact, Services, Header, Footer, Alert)
+  components/      Chakra color-mode helpers
+  context/         alert (pop-up) context
+  Hook/            form submission hook
+```
+
+## Contact
+
+- GitHub: [@Neochrismo](https://github.com/Neochrismo)
+- LinkedIn: [neochrismo-web](https://www.linkedin.com/in/neochrismo-web-a0758319a)
+- X: [@web_neochrismo](https://x.com/web_neochrismo)

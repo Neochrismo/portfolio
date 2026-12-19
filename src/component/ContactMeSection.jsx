@@ -24,6 +24,7 @@ const ContactMeSection = () => {
   const bgColor = useColorModeValue("blue.50", "rgba(31, 37, 54, 1)");
   const submitBg = useColorModeValue("teal.500", "teal.300");
   const submitHoverBg = useColorModeValue("teal.600", "teal.400");
+  const submitColor = useColorModeValue("white", "gray.900");
   const borderColor = useColorModeValue("gray.300", "gray.600");
   const focusBorderColor = useColorModeValue("teal.500", "teal.300");
   const placeholderColor = useColorModeValue("gray.400", "gray.500");
@@ -39,10 +40,9 @@ const ContactMeSection = () => {
      'form-name':'contact',
      'bot-field':'',
    },
-   onSubmit: async (values,) => {
-    console.log(values);
-     await submit("/contact", values);
-    },
+   onSubmit: async (values) => {
+     await submit("/", values);
+   },
   validationSchema: Yup
     .object({
      firstName: Yup
@@ -58,16 +58,15 @@ const ContactMeSection = () => {
        .required("Required"),
    }),
  });
-   useEffect(() => {
-  if (response) {
+  const { resetForm } = formik;
+  useEffect(() => {
+    if (!response) return;
     onOpen(response.type, response.message);
-
     if (response.type === "success") {
-      formik.resetForm();
+      resetForm();
     }
     clearResponse();
-  }
-}, [response, onOpen, formik, clearResponse]);
+  }, [response, onOpen, resetForm, clearResponse]);
 
  return (
    <FullScreenSection
@@ -75,8 +74,8 @@ const ContactMeSection = () => {
      gap={8}
      py={4}
    >
-     <VStack alignContent="flex">
-       <Heading as="h1" id="contactme-section" textAlign="center">
+     <VStack w="100%" maxW="720px" px={{ base: 2, md: 6 }} py={{ base: 12, md: 16 }}>
+       <Heading as="h2" id="contactme-section" size={{ base: "2xl", md: "3xl" }} textAlign="center">
          Contact me
        </Heading>
        <Box p={6} rounded="md" w="100%">
@@ -112,7 +111,7 @@ const ContactMeSection = () => {
                />
                <Field.ErrorText>{formik.errors.email}</Field.ErrorText>
              </Field.Root>
-             <Field.Root invalid={!!formik.errors.type && formik.touched.type}>
+             <Field.Root>
                <Field.Label htmlFor="type">Type of enquiry</Field.Label>
                <NativeSelect.Root>
                <NativeSelect.Field
@@ -126,7 +125,6 @@ const ContactMeSection = () => {
                </NativeSelect.Field>
                <NativeSelectIndicator />
                 </NativeSelect.Root>
-                <Field.ErrorText>{formik.errors.type}</Field.ErrorText>
              </Field.Root>
              <Field.Root invalid={!!formik.errors.comment && formik.touched.comment}>
                <Field.Label htmlFor="comment">Your message</Field.Label>
@@ -137,20 +135,20 @@ const ContactMeSection = () => {
                   borderColor={borderColor}
                   _placeholder={{ color: placeholderColor }}
                   _focus={{ borderColor: focusBorderColor, boxShadow:`0 0 0 1px ${focusBorderColor}`  }}
-                  placeholder="Please, let us know how we can help you"
+                  placeholder="Please, let me know how I can help you"
                  {...formik.getFieldProps("comment")}
                />
                <Field.ErrorText>{formik.errors.comment}</Field.ErrorText>
              </Field.Root>
              <Button
              type="submit"
-             colorScheme="black"
              backgroundColor={submitBg}
+             color={submitColor}
              width="full"
-             disabled={!formik.isValid}
-             isLoading={isLoading}
-            //  color="white"
-             _hover={{bg: submitHoverBg}}>
+             disabled={!formik.isValid || isLoading}
+             loading={isLoading}
+             loadingText="Sending..."
+             _hover={{ bg: submitHoverBg }}>
                Submit
              </Button>
            </VStack>
