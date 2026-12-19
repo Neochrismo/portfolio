@@ -23,7 +23,7 @@ const useSubmit = () => {
 
       setResponse({
         type: "success",
-        message: `Thanks for your submission ${data.firstName}, we will get back to you shortly!`,
+        message: `Thanks for reaching out, ${data.firstName}! I will get back to you shortly.`,
       });
     } catch (error) {
       console.error(error);
