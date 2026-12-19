@@ -7,4 +7,24 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
   },
+  build: {
+    rollupOptions: {
+      output: {
+        // Split big libraries into their own files so browsers can cache them
+        // between deploys, and the page can download them in parallel.
+        manualChunks: {
+          react: ['react', 'react-dom'],
+          chakra: ['@chakra-ui/react', '@emotion/react', 'next-themes'],
+          icons: [
+            '@fortawesome/fontawesome-svg-core',
+            '@fortawesome/free-brands-svg-icons',
+            '@fortawesome/free-solid-svg-icons',
+            '@fortawesome/react-fontawesome',
+            'react-icons/lu',
+          ],
+          form: ['formik', 'yup'],
+        },
+      },
+    },
+  },
 })

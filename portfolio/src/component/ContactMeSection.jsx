@@ -21,6 +21,7 @@ import { useColorModeValue } from "../components/color-mode";
 const ContactMeSection = () => {
   const submitBg = useColorModeValue("teal.500", "teal.300");
   const submitHoverBg = useColorModeValue("teal.600", "teal.400");
+  const submitColor = useColorModeValue("white", "gray.900");
   const borderColor = useColorModeValue("gray.300", "gray.600");
   const focusBorderColor = useColorModeValue("teal.500", "teal.300");
   const placeholderColor = useColorModeValue("gray.400", "gray.500");
@@ -38,8 +39,6 @@ const ContactMeSection = () => {
       'bot-field': '',
     },
     onSubmit: async (values) => {
-      console.log("Submitting form values to backend:", values);
-
       // Sends all user data to backend endpoint (/contact)
       await submit("/contact", values);
     },
@@ -53,24 +52,23 @@ const ContactMeSection = () => {
     }),
   });
 
+  const { resetForm } = formik;
   useEffect(() => {
-    if (response) {
-      onOpen(response.type, response.message);
-
-      if (response.type === "success") {
-        formik.resetForm();
-      }
-      clearResponse();
+    if (!response) return;
+    onOpen(response.type, response.message);
+    if (response.type === "success") {
+      resetForm();
     }
-  }, [response, onOpen, formik, clearResponse]);
+    clearResponse();
+  }, [response, onOpen, resetForm, clearResponse]);
 
   return (
     <FullScreenSection
       gap={8}
       py={4}
     >
-      <VStack alignContent="flex">
-        <Heading as="h1" id="contactme-section" textAlign="center">
+      <VStack w="100%" maxW="720px">
+        <Heading as="h2" id="contactme-section" textAlign="center" size={{ base: "2xl", md: "3xl" }}>
           Contact me
         </Heading>
         <Box p={6} rounded="md" w="100%">
@@ -151,11 +149,12 @@ const ContactMeSection = () => {
               {/* Submit Button */}
               <Button
                 type="submit"
-                colorScheme="black"
                 backgroundColor={submitBg}
+                color={submitColor}
                 width="full"
-                disabled={!formik.isValid || formik.isSubmitting}
-                isLoading={isLoading}
+                disabled={!formik.isValid || formik.isSubmitting || isLoading}
+                loading={isLoading}
+                loadingText="Sending..."
                 _hover={{ bg: submitHoverBg }}
               >
                 Submit

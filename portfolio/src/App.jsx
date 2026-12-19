@@ -8,16 +8,20 @@ import HeroSection from './component/HeroSection';
 import { Box } from '@chakra-ui/react';
 import Alert from './component/Alert';
 import AIChatWidget from './component/AIChatWidget';
+import ProjectsSection from './component/ProjectsSection';
 
 function App(){
   return (
       <Box>
         <Alert />
         <Header />
-        <HeroSection />
-        <LandingSection />
-        <ContactMeSection />
-        <Services />
+        <main>
+          <HeroSection />
+          <LandingSection />
+          <ProjectsSection />
+          <ContactMeSection />
+          <Services />
+        </main>
         <Footer />
         <AIChatWidget />
       </Box>

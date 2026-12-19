@@ -1,7 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 export const useTypingEffect = (fullText = "", speed = 25, onComplete) => {
   const [displayedText, setDisplayedText] = useState("");
+  // Keep the latest callback in a ref so a new function each render does not restart typing
+  const onCompleteRef = useRef(onComplete);
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   useEffect(() => {
     if (!fullText) {
@@ -19,7 +24,7 @@ export const useTypingEffect = (fullText = "", speed = 25, onComplete) => {
         index++;
       } else {
         clearInterval(interval);
-        if (onComplete) onComplete();
+        onCompleteRef.current?.();
       }
     }, speed);
 

@@ -3,8 +3,8 @@ import {Box, Flex} from "@chakra-ui/react";
 
 const Footer = () => {
  return (
-   <Box backgroundColor="#18181b">
-     <footer>
+   <Box as="footer" backgroundColor="#18181b">
+     <div>
        <Flex
          margin="0 auto"
          px={12}
@@ -14,9 +14,9 @@ const Footer = () => {
          maxWidth="1024px"
          height={16}
        >
-         <p>NeoChrisMo • © 2026</p>
+         <p>NeoChrisMo • © {new Date().getFullYear()}</p>
        </Flex>
-     </footer>
+     </div>
    </Box>
  );
 };

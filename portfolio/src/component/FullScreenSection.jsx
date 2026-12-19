@@ -10,7 +10,8 @@ const FullScreenSection = ({ children, backgroundColor, ...boxProps }) => {
 
   return (
     <VStack
-      width="100vw"
+      as="section"
+      width="100%"
       minHeight="100dvh"
       backgroundColor={backgroundColor || defaultBg}
       color={textColor}
