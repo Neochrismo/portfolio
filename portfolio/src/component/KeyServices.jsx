@@ -2,7 +2,7 @@ import React from "react";
 import FullScreenSection from "./FullScreenSection";
 import { VStack, HStack, Text, Heading} from "@chakra-ui/react";
 const MyService = "My Key Services"
-const Misson = "My Mission"
+const Mission = "My Mission"
 const Stack = "My Stack"
 const Tools ="Tools & DevOps"
 const Services =() => {
@@ -26,9 +26,9 @@ const Services =() => {
             <HStack alignItems="center" display="flex">
                 <VStack>
                     <Heading as="h2" size="2xl" textAlign="center" id="mymission-section">
-                        {Misson}
+                        {Mission}
                     </Heading>
-                    <Text textAlign="center" textStyle={{ base: "md", md: "xl" }}>Bringing ideas into life and giving it more value by designing real life solution</Text>
+                    <Text textAlign="center" textStyle={{ base: "md", md: "xl" }}>Bringing ideas to life and giving them more value by designing real-life solutions</Text>
                     <Text textAlign="center" textStyle={{ base: "md", md: "xl" }}>Bringing comfort to the product user</Text>
                     <Text textAlign="center" textStyle={{ base: "md", md: "xl" }}>Creating an environment where little ideas become excellent solutions</Text>
                 </VStack>
@@ -37,7 +37,7 @@ const Services =() => {
                         {Stack}
                     </Heading>
                     <Text textAlign="center" textStyle={{ base: "md", md: "xl" }}>HTML, CSS, JavaScript</Text>
-                    <Text textAlign="center" textStyle={{ base: "md", md: "xl" }}>Figma, React, Chakra, Yup, node.js, Express.js</Text>
+                    <Text textAlign="center" textStyle={{ base: "md", md: "xl" }}>Figma, React, Chakra UI, Formik, Yup, Node.js, Express.js</Text>
                     <Heading as="h2" size="2xl" textAlign="center">
                         {Tools}
                     </Heading>

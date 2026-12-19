@@ -25,7 +25,9 @@ const AIChatWidget = () => {
   const chatEndRef = useRef(null);
 
   const BACKEND_URL =
-    import.meta.env.VITE_BACKEND_URL || "http://localhost:3000";
+    import.meta.env.VITE_BACKEND_URL ||
+    import.meta.env.VITE_API_URL ||
+    "http://localhost:3000";
 
   // Auto-scroll as text types out or user sends message
   useEffect(() => {
@@ -122,14 +124,14 @@ const AIChatWidget = () => {
     <Box position="fixed" bottom="20px" right="20px" zIndex="1000">
       {!isOpen && (
         <Button
-          colorScheme="blue"
+          bg="blue.600"
           color="white"
           borderRadius="full"
           px={5}
           py={6}
           shadow="lg"
           onClick={() => setIsOpen(true)}
-          _hover={{ transform: "scale(1.05)" }}
+          _hover={{ transform: "scale(1.05)", bg: "blue.700" }}
           transition="all 0.2s ease"
         >
           💬 Ask AI Assistant
@@ -177,7 +179,7 @@ const AIChatWidget = () => {
             flex="1"
             p={3}
             overflowY="auto"
-            spacing={3}
+            gap={3}
             align="stretch"
             bg="gray.50"
           >
@@ -258,7 +260,7 @@ const AIChatWidget = () => {
                 borderColor="gray.300"
                 borderRadius="md"
                 fontSize="16px"
-                isDisabled={loading || isTyping}
+                disabled={loading || isTyping}
               />
               <Button
                 type="submit"
@@ -268,8 +270,8 @@ const AIChatWidget = () => {
                 _active={{ bg: "blue.700" }}
                 _disabled={{ opacity: 0.6, cursor: "not-allowed" }}
                 size="sm"
-                isLoading={loading}
-                isDisabled={isTyping}
+                loading={loading}
+                disabled={isTyping}
               >
                 Send
               </Button>

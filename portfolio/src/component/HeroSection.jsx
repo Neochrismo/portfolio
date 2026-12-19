@@ -1,5 +1,5 @@
 import React from "react";
-import {  Heading, VStack,Image } from "@chakra-ui/react";
+import { Heading, VStack, Image, Text } from "@chakra-ui/react";
 import FullScreenSection from "./FullScreenSection";
 
 const greeting = "Hello, I am Oluwaniyi!";
@@ -9,28 +9,27 @@ const bio2 = "specialized in React and Node.js";
 const HeroSection = () => {
 
   return (
-<FullScreenSection
-   display="flex"
- >
+<FullScreenSection pt={{ base: 20, md: 28 }}>
    <VStack w= "100%" px={{ base: "6", md: "12"}}>
      <VStack gap="2" alignItems="center">
       <Image
         src="/myphoto.JPG"
         alt="Oluwaniyi Adeloye"
-        style={{ borderRadius: "50%", width: "150px", height: "150px" }}
+        width="150px"
+        height="150px"
+        borderRadius="full"
+        objectFit="cover"
+        fetchPriority="high"
       />
-       <Heading as="h4" size="md" alignItems="center" textAlign="center">
+       <Text fontSize="lg" fontWeight="semibold" textAlign="center">
          {greeting}
-       </Heading>
+       </Text>
      </VStack>
-     <VStack gap="2">
-       <Heading as="h1" size="lg" alignItems="center" textAlign="center">
-         {bio1}
-       </Heading>
-       <Heading as="h1" size="lg" alignItems="center" textAlign="center">
-         {bio2}
-       </Heading>
-     </VStack>
+     <Heading as="h1" size={{ base: "2xl", md: "3xl" }} textAlign="center" lineHeight="1.3">
+       {bio1}
+       <br />
+       {bio2}
+     </Heading>
    </VStack>
  </FullScreenSection>
   );

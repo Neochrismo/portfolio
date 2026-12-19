@@ -11,41 +11,49 @@ import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import { Box, HStack } from "@chakra-ui/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { ColorModeButton } from "../components/color-mode";
+import { scrollToSection } from "./scrollTo";
 
 const socials = [
   {
     icon: faEnvelope,
     url: "mailto:stephenniyiadeloye@gmail.com",
+    label: "Email",
     alwaysVisible: true,
   },
   {
     icon: faGithub,
     url: "https://github.com/Neochrismo",
+    label: "GitHub",
     alwaysVisible: true,
   },
   {
     icon: faTiktok,
     url: "https://www.tiktok.com/@neo_chrismo_web",
+    label: "TikTok",
     alwaysVisible: false,
   },
   {
     icon: faLinkedin,
     url: "https://www.linkedin.com/in/neochrismo-web-a0758319a",
+    label: "LinkedIn",
     alwaysVisible: true,
   },
   {
     icon: faWhatsapp,
     url: "https://wa.me/2348020562579",
+    label: "WhatsApp",
     alwaysVisible: false,
   },
   {
     icon: faInstagram,
     url: "https://www.instagram.com/neochrismo55_webtech?igsh=MnBrYTU1N2Jnc294&utm_source=qr",
+    label: "Instagram",
     alwaysVisible: false,
   },
   {
     icon: faTwitter,
     url: "https://x.com/web_neochrismo?s=21",
+    label: "X (Twitter)",
     alwaysVisible: false,
   },
 ];
@@ -85,17 +93,6 @@ const Header = () => {
     };
   }, []);
 
-  const handleClick = (anchor) => () => {
-    const id = `${anchor}-section`;
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    }
-  };
-
   return (
     <Box
       position="fixed"
@@ -122,9 +119,9 @@ const Header = () => {
           alignItems="center"
         >
           {/* Social Icons with smooth hover color effect */}
-          <nav>
+          <nav aria-label="Social media">
             <HStack gap={4}>
-              {socials.map(({ icon, url, alwaysVisible }) => (
+              {socials.map(({ icon, url, label, alwaysVisible }) => (
                 <Box
                   key={url}
                   display={alwaysVisible ? "block" : { base: "none", md: "block" }}
@@ -133,6 +130,8 @@ const Header = () => {
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={label}
+                    title={label}
                     style={{ color: "inherit" }}
                   >
                     <FontAwesomeIcon
@@ -157,8 +156,18 @@ const Header = () => {
           </nav>
 
           {/* Navigation Links and Theme Toggle */}
-          <nav>
+          <nav aria-label="Main">
             <HStack gap={{ base: 4, md: 8 }} alignItems="center">
+              <Box
+                fontWeight="medium"
+                cursor="pointer"
+                _hover={{ color: "#a78bfa" }}
+                transition="color 0.2s"
+              >
+                <a href="#projects-section" onClick={scrollToSection("projects")}>
+                  Projects
+                </a>
+              </Box>
               <Box
                 display={{ base: "none", md: "block" }}
                 fontWeight="medium"
@@ -166,7 +175,7 @@ const Header = () => {
                 _hover={{ color: "#a78bfa" }}
                 transition="color 0.2s"
               >
-                <a href="#mymission" onClick={handleClick("mymission")}>
+                <a href="#mymission-section" onClick={scrollToSection("mymission")}>
                   Mission
                 </a>
               </Box>
@@ -176,7 +185,7 @@ const Header = () => {
                 _hover={{ color: "#a78bfa" }}
                 transition="color 0.2s"
               >
-                <a href="#contactme" onClick={handleClick("contactme")}>
+                <a href="#contactme-section" onClick={scrollToSection("contactme")}>
                   Contact Me
                 </a>
               </Box>

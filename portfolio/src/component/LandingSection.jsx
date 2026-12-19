@@ -2,6 +2,7 @@ import React from "react";
 import FullScreenSection from "./FullScreenSection";
 import { Box, Heading, VStack, Text, Image, Stack, Button, HStack } from "@chakra-ui/react";
 import { LuArrowDown } from "react-icons/lu";
+import { scrollToSection } from "./scrollTo";
 
 const MyStory = "Building What Matters";
 const StorySection = "Every Project Starts with a Story — Mine is Environment-Driven";
@@ -9,20 +10,13 @@ const MyPhilosophy = "Your Ideas Are Not Useless — They Just Need the Right Pl
 const MyMission = "From Inspiration to Impact";
 
 const LandingSection = () => {
-  const handleScrollToContact = () => {
-    const contactElement = document.getElementById("contactme-section");
-    if (contactElement) {
-      contactElement.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   return (
     <FullScreenSection display="flex" flexDirection="column" justifyContent="center" py={20}>
-      <VStack spacing={16} w="full" maxW="1200px" mx="auto" px={{ base: 4, md: 8 }}>
+      <VStack gap={16} w="full" maxW="1200px" mx="auto" px={{ base: 4, md: 8 }}>
 
         {/* --- MAIN TITLE --- */}
-        <VStack spacing={2} textAlign="center">
-          <Heading as="h1" textStyle={{ base: "2xl", md: "5xl" }} fontWeight="bold">
+        <VStack gap={2} textAlign="center">
+          <Heading as="h2" textStyle={{ base: "2xl", md: "5xl" }} fontWeight="bold">
             {MyStory}
           </Heading>
         </VStack>
@@ -30,7 +24,7 @@ const LandingSection = () => {
         {/* --- SECTION 1: Intro --- */}
         <Stack
           direction={{ base: "column", md: "row" }}
-          spacing={{ base: 6, md: 12 }}
+          gap={{ base: 6, md: 12 }}
           align="center"
           justify="space-between"
           w="full"
@@ -52,12 +46,13 @@ const LandingSection = () => {
               boxShadow="lg"
               src="/building.jpeg"
               alt="Building What Matters"
+              loading="lazy"
             />
           </Box>
         </Stack>
 
         {/* --- SECTION 2: Story Section --- */}
-        <VStack spacing={8} align="stretch" w="full">
+        <VStack gap={8} align="stretch" w="full">
           <Heading
             as="h2"
             textStyle={{ base: "xl", md: "3xl" }}
@@ -69,7 +64,7 @@ const LandingSection = () => {
 
           <Stack
             direction={{ base: "column", md: "row-reverse" }}
-            spacing={{ base: 6, md: 12 }}
+            gap={{ base: 6, md: 12 }}
             align="center"
             justify="space-between"
           >
@@ -89,13 +84,14 @@ const LandingSection = () => {
                 boxShadow="lg"
                 src="/anartist.jpeg"
                 alt="Steal Like an Artist"
+              loading="lazy"
               />
             </Box>
           </Stack>
         </VStack>
 
         {/* --- SECTION 3: Philosophy --- */}
-        <VStack spacing={6} textAlign="center" maxW="900px" mx="auto">
+        <VStack gap={6} textAlign="center" maxW="900px" mx="auto">
           <Heading as="h2" textStyle={{ base: "xl", md: "4xl" }} fontWeight="semibold">
             {MyPhilosophy}
           </Heading>
@@ -109,7 +105,7 @@ const LandingSection = () => {
         </VStack>
 
         {/* --- SECTION 4: Why I Build & CTA --- */}
-        <VStack spacing={6} textAlign="center" maxW="900px" mx="auto" pb={10}>
+        <VStack gap={6} textAlign="center" maxW="900px" mx="auto" pb={10}>
           <Text fontSize="sm" fontWeight="bold" letterSpacing="widest" color="#319795" textTransform="uppercase">
             Why I Build
           </Text>
@@ -127,10 +123,10 @@ const LandingSection = () => {
             bg="#319795"
             color="white"
             _hover={{ bg: "#2c7a7b" }}
-            onClick={handleScrollToContact}
+            onClick={scrollToSection("contactme")}
             mt={4}
           >
-            <HStack spacing={2} align="center">
+            <HStack gap={2} align="center">
               <span>Contact me now</span>
               <LuArrowDown />
             </HStack>
